@@ -560,6 +560,8 @@ async function loadDashboard(){
   $("#dashScore").textContent = d.quizAverage===null ? "—" : d.quizAverage + "%";
   $("#taskCount").textContent = `${d.tasksCompleted}/${d.tasksTotal}`;
   $("#dashMastery").textContent = d.quizAverage===null ? "—" : d.quizAverage>=80?"Excellent":d.quizAverage>=60?"Good":"Needs work";
+$("#dashStreak").innerHTML += badgeHTML(d.studyStreakDays);
+checkBadgePopup(d.studyStreakDays, currentUser.username);
 
   const box = $("#subjectProgress");
   if (!d.subjectProgress.length) {
