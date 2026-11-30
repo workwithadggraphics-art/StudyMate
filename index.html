@@ -52,6 +52,23 @@ input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-ra
 .install-banner .btn{padding:9px 13px;font-size:13px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:fixed;bottom:0;left:0;right:0;height:66px;padding:7px 0;z-index:20;border-top:1px solid var(--line);border-right:0;overflow:hidden}.nav{display:flex;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 10px}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;font-size:11px;text-align:center;padding:8px 14px;white-space:nowrap}.nav button span{display:block;font-size:18px;margin-bottom:2px}main{padding:20px 15px 90px}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.hero h1{font-size:25px}.install-banner{bottom:82px}}
 @media(max-width:520px){.topbar{padding:0 14px}.form-grid{grid-template-columns:1fr}.user-chip small{display:none}.card{padding:16px}}
+.streak-badge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.streak-badge.rookie{background:#dcfce7;color:#15803d}
+.streak-badge.guru{background:#ede9fe;color:#6d28d9}
+.streak-badge.highdon{background:#fef3c7;color:#b45309}
+.streak-badge.genius{background:#e0e7ff;color:#4338ca}
+
+.badge-popup-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.badge-popup{background:#fff;border-radius:24px;padding:36px 24px;text-align:center;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:badgePop .5s cubic-bezier(.34,1.56,.64,1)}
+.badge-popup-icon{font-size:96px;line-height:1;margin-bottom:8px}
+.badge-popup h2{font-size:32px;margin:0 0 8px;font-weight:800}
+.badge-popup p{font-size:16px;color:#475569;margin:0 0 22px}
+.badge-popup button{background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 28px;font-size:16px;font-weight:700;width:100%}
+.badge-popup.rookie h2{color:#15803d}
+.badge-popup.guru h2{color:#6d28d9}
+.badge-popup.highdon h2{color:#b45309}
+.badge-popup.genius h2{color:#4338ca}
+@keyframes badgePop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
