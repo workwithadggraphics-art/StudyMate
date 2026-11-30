@@ -501,7 +501,39 @@ async function loadTasks(){
   $("#plannerProgress").textContent = p + "%";
   $("#plannerBar").style.width = p + "%";
 }
+function getStreakBadge(streak) {
+  if (streak >= 30) return { tier: 4, icon: "🧠", label: "Genius", cls: "genius", msg: "30+ days! You're officially a StudyMate Genius." };
+  if (streak >= 20) return { tier: 3, icon: "👑", label: "High Don", cls: "highdon", msg: "20 days straight! You've earned High Don status." };
+  if (streak >= 10) return { tier: 2, icon: "🧘", label: "Guru", cls: "guru", msg: "10 days of consistency. You're now a Guru!" };
+  if (streak >= 5)  return { tier: 1, icon: "🌱", label: "Rookie", cls: "rookie", msg: "5 days in a row! Welcome to the streak club, Rookie." };
+  return null;
+}
 
+function badgeHTML(streak) {
+  const b = getStreakBadge(streak);
+  return b ? `<span class="streak-badge ${b.cls}">${b.icon} ${b.label}</span>` : "";
+}
+
+function checkBadgePopup(streak, username) {
+  const b = getStreakBadge(streak);
+  if (!b) return;
+  const key = "studymate_badge_seen_" + username;
+  let seen = 0;
+  try { seen = parseInt(localStorage.getItem(key) || "0", 10); } catch (e) {}
+  if (b.tier <= seen) return;
+  try { localStorage.setItem(key, String(b.tier)); } catch (e) {}
+
+  const el = document.createElement("div");
+  el.className = "badge-popup-overlay";
+  el.innerHTML = `
+    <div class="badge-popup ${b.cls}">
+      <div class="badge-popup-icon">${b.icon}</div>
+      <h2>${b.label}!</h2>
+      <p>${b.msg}</p>
+      <button onclick="this.closest('.badge-popup-overlay').remove()">Keep it up 🔥</button>
+    </div>`;
+  document.body.appendChild(el);
+}
 /* ---------------- Dashboard ---------------- */
 async function loadDashboard(){
   let d;
