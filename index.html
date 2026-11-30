@@ -595,7 +595,7 @@ async function loadLeaderboard(){
     <div class="task" style="${entry.username===currentUser.username?'border-color:var(--blue);background:#eff6ff':''}">
       <div class="task-left">
         <div style="width:34px;text-align:center;font-weight:800">${medal(entry.rank)}</div>
-        <div><b>${escapeHtml(entry.username)}</b><div class="muted" style="font-size:12px">${escapeHtml(entry.classLevel||"")}</div></div>
+        <b>${escapeHtml(entry.username)}</b>${badgeHTML(entry.streak)}<div class="muted" style="font-size:12px">${escapeHtml(entry.classLevel||"")}</div></div>
       </div>
       <span class="tag">${entry.streak} day${entry.streak===1?"":"s"}</span>
     </div>
