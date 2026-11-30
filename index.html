@@ -603,7 +603,7 @@ async function loadLeaderboard(){
 
   if (data.me) {
     $("#myRankCard").classList.remove("hidden");
-    $("#myRankCard").innerHTML = `<div class="quick"><div class="icon">${medal(data.me.rank)}</div><div><h3>You're ranked #${data.me.rank}</h3><p>${data.me.streak} day${data.me.streak===1?"":"s"} streak — keep it up!</p></div></div>`;
+    $("#myRankCard").innerHTML = `<div class="quick"><div class="icon">${medal(data.me.rank)}</div><div><h3>You're ranked #${data.me.rank}${badgeHTML(data.me.streak)}</h3><p>${data.me.streak} day${data.me.streak===1?"":"s"} streak — keep it up!</p></div></div>`;
   } else {
     $("#myRankCard").classList.remove("hidden");
     $("#myRankCard").innerHTML = `<div class="quick"><div class="icon">✦</div><div><h3>You're not on the board yet</h3><p>Take a quiz today to start your streak.</p></div></div>`;
