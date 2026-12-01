@@ -1,4 +1,4 @@
-const CACHE_NAME = "studymate-shell-v2";
+const CACHE_NAME = "studymate-shell-v4";
 const SHELL_FILES = [
   "./index.html",
   "./manifest.webmanifest",
